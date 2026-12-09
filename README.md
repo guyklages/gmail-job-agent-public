@@ -135,3 +135,7 @@ Logs go to `agent.log` in the project folder.
 
 The design and a step-by-step build are described in the author's blog post:
 [Gmail agent for job auto-replies](https://guyklages.com/blog/gmail-agent-for-job-auto-replies)
+
+## License
+
+[MIT](LICENSE)

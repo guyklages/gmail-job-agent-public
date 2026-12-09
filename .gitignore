@@ -1,0 +1,9 @@
+credentials.json
+token.json
+config.yaml
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store

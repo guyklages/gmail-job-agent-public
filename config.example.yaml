@@ -1,0 +1,19 @@
+gmail:
+  account: your.email@gmail.com
+  source_label: Job
+  processed_label: job-agent/processed
+
+resume:
+  path: /path/to/Your_Resume.pdf
+
+ollama:
+  base_url: http://localhost:11434
+  model: mistral
+
+mode: send  # send | draft
+
+poll_interval_seconds: 300
+
+reply:
+  legal_name: Your Name
+  birth_month_day: "0229"

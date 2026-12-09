@@ -1,6 +1,6 @@
 # Gmail job-reply agent
 
-A small Python agent that watches a Gmail label for recruiter emails, decides with a **local LLM** whether each one is a job description, and replies (or drafts a reply) with your resume attached.
+A small Python agent that watches a Gmail label for recruiter emails, decides with a **local LLM** whether each one is a job description, and drafts a reply with your resume attached.
 
 The classifier runs on [Ollama](https://ollama.com) with Mistral on your own machine, so email content never goes to a cloud LLM.
 

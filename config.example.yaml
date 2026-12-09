@@ -16,4 +16,4 @@ poll_interval_seconds: 300
 
 reply:
   legal_name: Your Name
-  birth_month_day: "0229"
+  birth_month_day: "MMDD"

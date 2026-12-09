@@ -10,7 +10,7 @@ ollama:
   base_url: http://localhost:11434
   model: mistral
 
-mode: send  # send | draft
+mode: draft  # draft | send
 
 poll_interval_seconds: 300
 

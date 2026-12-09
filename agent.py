@@ -75,7 +75,7 @@ def process_once(config: dict) -> int:
         return 0
 
     processed_count = 0
-    mode = config.get("mode", "send")
+    mode = config.get("mode", "draft")
 
     for message in messages:
         if message.reply_to.lower() == profile_email:
@@ -152,7 +152,7 @@ def main() -> int:
 
     interval = int(config.get("poll_interval_seconds", 300))
     logger = logging.getLogger("agent")
-    logger.info("Starting poll loop every %s seconds (mode=%s)", interval, config.get("mode", "send"))
+    logger.info("Starting poll loop every %s seconds (mode=%s)", interval, config.get("mode", "draft"))
 
     while True:
         try:

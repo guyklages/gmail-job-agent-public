@@ -191,7 +191,7 @@ class GmailClient:
         message: EmailMessage,
         body: str,
         resume_path: Path,
-        mode: str = "send",
+        mode: str = "draft",
     ) -> str:
         mime = MIMEMultipart()
         mime["To"] = message.reply_to

@@ -14,6 +14,15 @@ mode: draft  # draft | send
 
 poll_interval_seconds: 300
 
+# Reply text. Every line is optional; leave one out to use the neutral default,
+# or set it to "" to leave that paragraph out. Make sure everything is true for you.
 reply:
   legal_name: Your Name
   birth_month_day: "MMDD"
+  greeting: "Hi, thank you for your email, I have attached my latest resume."
+  # Added only when the email has no job ID:
+  job_id_request: "To prevent duplicate submission, please tell me the JOB ID."
+  # Added only when the email has no numeric pay range:
+  pay_range_request: "California state law requires Job Descriptions to include the pay range. Please tell me their budgeted W2 pay range for this role."
+  # {legal_name} and {birth_month_day} are filled in from the values above:
+  closing: "I'm a US Citizen, legal name is {legal_name}, birth month and day are {birth_month_day}, I don't have any vacations planned, I just started round 1 of 3 interviews with two other companies. Please email me for any other questions or send me the RTR."

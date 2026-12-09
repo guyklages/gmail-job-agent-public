@@ -17,10 +17,25 @@ PAY_PATTERNS = [
 ]
 
 
+DEFAULT_GREETING = "Hi, thank you for your email, I have attached my latest resume."
+DEFAULT_JOB_ID_REQUEST = "To prevent duplicate submission, please tell me the JOB ID."
+DEFAULT_PAY_RANGE_REQUEST = "Please tell me the budgeted pay range for this role."
+DEFAULT_CLOSING = "Please email me for any other questions."
+
+
 @dataclass(frozen=True)
 class ReplyConfig:
-    legal_name: str
-    birth_month_day: str
+    """Reply text. Every sentence can be overridden in config.yaml under `reply:`.
+
+    `closing` may use the placeholders {legal_name} and {birth_month_day}.
+    """
+
+    legal_name: str = ""
+    birth_month_day: str = ""
+    greeting: str = DEFAULT_GREETING
+    job_id_request: str = DEFAULT_JOB_ID_REQUEST
+    pay_range_request: str = DEFAULT_PAY_RANGE_REQUEST
+    closing: str = DEFAULT_CLOSING
 
 
 def has_job_id(subject: str, body: str) -> bool:
@@ -34,35 +49,18 @@ def has_numerical_pay_range(text: str) -> bool:
 
 def build_reply(subject: str, body: str, config: ReplyConfig) -> str:
     combined = f"{subject}\n{body}"
-    parts = ["Hi, thank you for your email, I have attached my latest resume."]
+    parts = [config.greeting]
 
-    if not has_job_id(subject, body):
-        parts.extend(
-            [
-                "",
-                "To prevent duplicate submission, please tell me the JOB ID.",
-            ]
+    if config.job_id_request and not has_job_id(subject, body):
+        parts.extend(["", config.job_id_request])
+
+    if config.pay_range_request and not has_numerical_pay_range(combined):
+        parts.extend(["", config.pay_range_request])
+
+    if config.closing:
+        closing = config.closing.format_map(
+            {"legal_name": config.legal_name, "birth_month_day": config.birth_month_day}
         )
-
-    if not has_numerical_pay_range(combined):
-        parts.extend(
-            [
-                "",
-                "California state law requires Job Descriptions to include the pay range. "
-                "Please tell me their budgeted W2 pay range for this role.",
-            ]
-        )
-
-    parts.extend(
-        [
-            "",
-            (
-                f"I'm a US Citizen, legal name is {config.legal_name}, "
-                f"birth month and day are {config.birth_month_day}, "
-                "I don't have any vacations planned, I just started round 1 of 3 interviews "
-                "with two other companies. Please email me for any other questions or send me the RTR."
-            ),
-        ]
-    )
+        parts.extend(["", closing])
 
     return "\n".join(parts)

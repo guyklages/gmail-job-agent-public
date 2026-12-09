@@ -104,7 +104,16 @@ python agent.py
 
 ## Make the reply your own
 
-The reply wording is in `reply_builder.py`, and **it is written for the author's job search**. It mentions California pay-range law, interview status, and vacation plans. Edit `build_reply` so that every sentence is true for you before you use it.
+The reply text lives in the `reply:` section of `config.yaml`, not in the code:
+
+| Setting | Used when |
+|---|---|
+| `greeting` | Always. First line of the reply |
+| `job_id_request` | The email has no job ID |
+| `pay_range_request` | The email has no numeric pay range |
+| `closing` | Always. May use `{legal_name}` and `{birth_month_day}` |
+
+`config.example.yaml` contains the author's own wording (California pay-range law, interview status, vacation plans). **Edit every sentence so it is true for you.** Any line you leave out falls back to a neutral default, and setting a line to `""` drops that paragraph.
 
 ## Run it in the background on macOS
 

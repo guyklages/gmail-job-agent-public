@@ -41,10 +41,10 @@ def process_once(config: dict) -> int:
     logger = logging.getLogger("agent")
 
     resume_path = Path(config["resume"]["path"]).expanduser()
-    reply_config = ReplyConfig(
-        legal_name=config["reply"]["legal_name"],
-        birth_month_day=str(config["reply"]["birth_month_day"]),
-    )
+    reply_settings = dict(config.get("reply") or {})
+    if "birth_month_day" in reply_settings:
+        reply_settings["birth_month_day"] = str(reply_settings["birth_month_day"])
+    reply_config = ReplyConfig(**reply_settings)
 
     gmail = GmailClient(
         credentials_path=ROOT / "credentials.json",

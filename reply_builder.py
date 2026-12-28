@@ -6,7 +6,22 @@ import re
 from dataclasses import dataclass
 
 
+# A number such as 65, 120,000, or 1.5, and the separator inside a range.
+NUMBER = r"\d[\d,]*(?:\.\d+)?"
+RANGE = r"\s*(?:-|–|—|to)\s*"
+
+# Millions and billions are never pay (revenue, funding), so they are removed first,
+# whether written as "$20M" or in full as "$20,000,000".
+IN_FULL = r"\d{1,3}(?:,\d{3}){2,}(?:\.\d+)?"
+NOT_PAY = (
+    rf"\$\s*{NUMBER}(?:{RANGE}\$?\s*{NUMBER})?\+?[\s-]*(?:million|billion|mm|bn|m|b)\b"
+    rf"|\$\s*{IN_FULL}(?:{RANGE}\$?\s*{IN_FULL})?"
+)
+
 PAY_PATTERNS = [
+    # A dollar amount or range ending in K, /hr, or DOE, or an amount ending in ,000.
+    rf"\$\s*{NUMBER}(?:{RANGE}\$?\s*{NUMBER})?(?:\s*k\b|\+?\s*/\s*hr\b|\+?\s*DOE\b)",
+    r"\$\s*(?:\d+,)*\d+,000(?![,\d])",
     r"\$[\d,]+(?:\.\d{2})?\s*[-–—to]+\s*\$[\d,]+",
     r"\$[\d,]+k\s*[-–—to]+\s*\$[\d,]+k",
     r"[\d,]+k\s*[-–—to]+\s*[\d,]+k",
@@ -44,6 +59,7 @@ def has_job_id(subject: str, body: str) -> bool:
 
 
 def has_numerical_pay_range(text: str) -> bool:
+    text = re.sub(NOT_PAY, " ", text, flags=re.IGNORECASE)
     return any(re.search(pattern, text, re.IGNORECASE) for pattern in PAY_PATTERNS)
 
 

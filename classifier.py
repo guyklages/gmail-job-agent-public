@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import requests
 
 
@@ -70,11 +72,13 @@ class JobDescriptionClassifier:
     @staticmethod
     def _parse_yes_no(answer: str) -> bool:
         normalized = answer.strip().upper()
-        first_token = normalized.split()[0] if normalized.split() else ""
+        # Compare the whole first word, so "NOTE: ..." is not mistaken for "NO".
+        match = re.search(r"[A-Z]+", normalized)
+        first_word = match.group() if match else ""
 
-        if first_token in {"YES", "Y"} or normalized.startswith("YES"):
+        if first_word in {"YES", "Y"}:
             return True
-        if first_token in {"NO", "N"} or normalized.startswith("NO"):
+        if first_word in {"NO", "N", "NOPE", "NOT"}:
             return False
 
         positive_markers = ("JOB OPENING", "JOB DESCRIPTION", "RECRUIT", "HIRING")
